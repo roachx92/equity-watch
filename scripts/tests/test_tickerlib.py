@@ -237,6 +237,32 @@ def test_change_log_subsection_is_excluded_from_trigger_parsing():
     assert tl.tripwire_expiries(doc) == {1: "2027-03-31", 2: "2027-06-30"}
 
 
+def test_tripwire_expiries_tracks_triggers_after_a_retired_number():
+    # #4 retired, number not reused: #5/#6 must still be tracked, and a
+    # parenthesised number in prose must still not become a trigger.
+    doc = """# T
+
+## Tripwires
+- **(1)** first thing (see (9) in the report).
+- **(2)** second.
+- **(3)** third.
+- **(5)** fifth.
+- **(6)** sixth.
+
+| # | Expires |
+|---|---|
+| 1 | 2027-04-30 |
+| 2 | 2027-06-30 |
+| 3 | 2027-07-31 |
+| 5 | 2027-06-30 |
+
+## Recent News Log
+"""
+    assert tl.tripwire_expiries(doc) == {1: "2027-04-30", 2: "2027-06-30",
+                                         3: "2027-07-31", 5: "2027-06-30",
+                                         6: ""}
+
+
 # --- entry visibility (2026-07-30) -------------------------------------------
 # Two ways an entry became invisible to the parser, both observed live: a
 # workflow-authored entry with no `- ` bullet, and the corpus's `~approximate
