@@ -78,9 +78,11 @@ Standing rules (always) → latest-updates workflow (the method) → `tickers/<T
 
 ## Git workflow — every worktree, every session
 - **Never commit or push directly to `main`.** Work on a feature branch (any name; this repo's convention is `work/<date>-<slug>` or `<topic>`, e.g. `work/2026-07-16-earnings-digest`).
-- **Commit freely as work progresses, but do NOT push or open a PR on every increment.** Pushing to the remote and opening a PR happen **only when the user explicitly asks** ("push", "open a PR", "push a PR"). Batch incremental edits locally until then — don't auto-PR each change.
-- **When the user does ask to push/PR:** if the branch already has an open PR, push the new commits to the **same branch** (they land in that PR — don't open a duplicate). If that branch's PR was already merged (history diverged, common after a squash-merge), **rebase the branch onto `main` first**, then open a fresh PR.
-- **Never merge a PR unless the user explicitly asks.** Even after pushing/opening a PR at the user's request, merging is a separate, explicit ask every time — the PR is the seam where the user reviews on GitHub before it lands in `main`.
-  - **One scoped exception: a `whats-new` run's own `news.md` commit** (whats-new SKILL Step 7). That workflow pushes, opens a PR and squash-merges without asking, because the same operation already runs unattended in `.github/workflows/whats-new.yml` and the Recent News Log is append-only monitoring state — the ad-hoc path just lands the way the scheduled path always has. **It does not generalize.** Anything touching a ticker's **Edge or Tripwires**, a **framework file**, or a **dated report** is back under the rule above, and merging is a separate explicit ask — those are pre-commitments and immutable snapshots, not append-only state.
+- **Commit freely as work progresses; push, open a PR and merge when a piece of work is finished — without asking.** Standing user instruction, 2026-12-30. One PR per finished piece of work, not one per incremental edit.
+- **Merge only when it is safe:** `lint.yml` has passed on the PR and there are no conflicts. Squash-merge. Fix a failure rather than merging past it, and never bypass a failed check or branch protection.
+- **Reusing a branch:** if it already has an open PR, push new commits to the **same branch** (don't open a duplicate). If its PR was already merged (history diverged, common after a squash-merge), start again from current `main` and open a fresh PR.
+- **Conflicts are resolved by keeping both sides' work**, never by dropping log entries. Ask the user first if merging would lose work or it is unclear whether the change is wanted.
+- **Close a PR that is empty or already fully in `main`**, and tell the user which ones were closed.
+- **Merging is not promoting.** This default changes who presses merge, not who decides an Edge or Tripwire. `standing-rules.md` still binds: a ticker's Edge and Tripwires change only on an explicit human decision, and dated reports stay immutable once published.
 
 _Not financial advice — informational research tooling only._
