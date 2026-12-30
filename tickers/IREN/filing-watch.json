@@ -1,0 +1,35 @@
+{
+  "forms": ["8-K", "8-K/A", "10-K", "10-K/A", "10-Q", "10-Q/A", "424B5"],
+  "milestones_list_since": "2026-11-05",
+  "questions": [
+    {
+      "id": "horizons",
+      "label": "Microsoft Horizons 2, 3 and 4",
+      "question": "Does the filing confirm that Microsoft has accepted Horizon 2, Horizon 3 or Horizon 4, and which ones? Acceptance of Horizon 1 is already known and does not count. 'Delivered', 'commissioning', 'on track' or 'expected' is not acceptance. If none is accepted, give the latest stated status and target date. Also say if the filing discloses a termination, a prepayment refund, or a change to the contract's fees, credits, value or term.",
+      "terms": ["Horizon 2", "Horizon 3", "Horizon 4", "Horizons 2", "Horizon 2-4", "accepted by Microsoft", "customer acceptance", "delay credits", "Remarketing Right", "grace periods", "Horizon 1", "Microsoft"]
+    },
+    {
+      "id": "mackenzie",
+      "label": "Mackenzie loan (GPU Financing 2.0)",
+      "question": "What happened to the undrawn part of the Mackenzie GPU Financing 2.0 facility ($1,500 million undrawn at 2026-09-30, drawable through 2026-12-31): was it drawn, extended, replaced or allowed to lapse? Give the amounts funded and undrawn and the date they are as of.",
+      "terms": ["GPU Financing 2.0", "drawn through December 31, 2026", "Mackenzie Compute", "Mackenzie", "undrawn", "availability period", "delayed draw"]
+    },
+    {
+      "id": "stock",
+      "label": "Stock sold or issued",
+      "question": "How many ordinary shares did IREN sell under its at-the-market program in the latest quarter and after it ended, for what gross or net proceeds, and at what average price per share if stated? Keep the latest quarter apart from cumulative or year-to-date totals. If no average price is stated, say so and do not calculate one.",
+      "terms": ["at-the-market", "ATM Program", "ATM", "sales agreement", "prospectus supplement", "ordinary shares issued", "shares were issued", "gross proceeds", "ordinary shares outstanding"]
+    },
+    {
+      "id": "debt",
+      "label": "New debt and its rate",
+      "question": "Does the filing disclose any new financing (loan, notes, convertible notes or GPU financing) entered into in or after the period, and at what amount and interest rate? Say how much of the $6 billion target financing is now committed, if stated. Also say if it discloses a covenant waiver, a default, or a cross-default.",
+      "terms": ["target financing", "subject to market conditions", "GPU Financing", "entered into", "convertible notes", "fixed rate", "per annum", "effective interest rate", "waiver", "cross-default", "event of default"]
+    }
+  ],
+  "milestones": [
+    {"date": "2027-01-19", "text": "Governor-elect Hinojosa takes office in Texas after pledging a data-center moratorium (tripwire 6). This check reads SEC filings only, so look for any order in the news."},
+    {"date": "2027-01-31", "text": "IREN's target date for Horizons 2, 3 and 4 and for more than $4B of annualized revenue; the company said it could slip to the end of February."},
+    {"date": "2027-03-31", "text": "Tripwire 1 deadline: an 8-K or a company release must confirm Microsoft's acceptance of Horizons 2, 3 and 4. A release alone would not show up in this check."}
+  ]
+}
