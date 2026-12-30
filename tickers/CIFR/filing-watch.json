@@ -17,8 +17,8 @@
     {
       "id": "stock",
       "label": "Stock sold or issued",
-      "question": "Did Cipher sell or issue stock in the period, how many shares, and at what price? Include the ATM program and the Google warrant top-up.",
-      "terms": ["at-the-market", "ATM", "sales agreement", "top-up", "sold an aggregate", "shares sold", "Google warrant", "issuance of common stock", "shares of common stock", "net proceeds"]
+      "question": "Did Cipher sell or issue stock in the period, how many shares, and at what price? Include the ATM program and the Google warrant top-up. Report the latest quarter on its own, apart from year-to-date totals. In a 10-Q or 10-K, the equity statement rows between the previous quarter-end balance and the period-end balance are that quarter: if the passages show all of those rows and none is an at-the-market sale, say no ATM shares were sold in the quarter. If they do not show them, say the latest quarter is not stated separately.",
+      "terms": ["at-the-market", "Balance as of", "ATM", "sales agreement", "top-up", "sold an aggregate", "shares sold", "Google warrant", "issuance of common stock", "shares of common stock", "net proceeds"]
     },
     {
       "id": "cash",
