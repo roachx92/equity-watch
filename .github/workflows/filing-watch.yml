@@ -14,9 +14,13 @@ on:
         type: string
         default: ''
       accession:
-        description: 'Replay one past filing (never posts or saves)'
+        description: 'Replay one past filing (never saves; posts only with post_replay)'
         type: string
         default: ''
+      post_replay:
+        description: 'Post the replayed filing to Discord, marked as a test'
+        type: boolean
+        default: false
       dry_run:
         description: 'Print to the job summary without posting or saving'
         type: boolean
@@ -124,6 +128,17 @@ jobs:
           else
             python3 scripts/filing_watch.py mark
           fi
+
+      - name: Post a replay
+        # Same send path as a live run. Its record is discarded: only the live
+        # step above can trigger the state save.
+        if: inputs.post_replay && inputs.accession && !inputs.dry_run && steps.check.outputs.has_messages == 'true'
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          sed -i '1s/.*/Test post, replaying an earlier SEC filing:/' .filing-watch/work/out/*.md
+          python3 scripts/filing_watch.py send
 
       - name: Save watch state
         if: always() && steps.record.outputs.marked == 'true'
