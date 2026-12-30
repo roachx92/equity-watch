@@ -23,7 +23,7 @@
     {
       "id": "cash",
       "label": "Parent unrestricted cash",
-      "question": "What is parent unrestricted cash (not restricted or project-level cash), and as of what date?",
+      "question": "What is parent unrestricted cash (not restricted or project-level cash), and as of what date? If no parent-only figure is given, report consolidated cash and cash equivalents excluding restricted cash, and say it is consolidated.",
       "terms": ["unrestricted cash", "unrestricted", "cash and cash equivalents of", "liquidity", "cash and cash equivalents", "restricted cash"]
     }
   ],
