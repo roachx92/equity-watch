@@ -101,6 +101,16 @@ def test_milestone_sent_once(env, monkeypatch):
     assert fw.check(root, base, day)["tickers"] == {}
 
 
+def test_milestone_omits_rent_when_not_asked(env, monkeypatch):
+    root, base = env
+    cfg = {**CONFIG, "questions": CONFIG["questions"][1:]}
+    (root / "tickers" / "CIFR" / "filing-watch.json").write_text(json.dumps(cfg))
+    monkeypatch.setattr(fw.edgar, "filings", lambda *a, **k: ([], {}))
+    fw.check(root, base, dt.date(2027, 1, 5))
+    [path] = fw.render(root, base)
+    assert "ent answers" not in path.read_text()
+
+
 def test_sec_error_fails_the_run(env, monkeypatch, tmp_path):
     def boom(*a, **k):
         raise fw.edgar.EdgarError("SEC returned HTTP 503")

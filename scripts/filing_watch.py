@@ -313,11 +313,13 @@ def render(root: Path, base: Path) -> list[Path]:
             lines = [f"**Milestone {m['date']}:** {m['text']}", "",
                      f"Filings since {cfg['milestones_list_since']}:"]
             lines += [f"- {_link(r)}" for r in entry["listed"]] or ["- none listed"]
-            lines.append("")
-            if rent:
+            asks_rent = any(q["id"] == "rent" for q in cfg["questions"])
+            if asks_rent and rent:
+                lines.append("")
                 lines.append("Saved rent answers (only filings this watch has checked):")
                 lines += [f"- {r['date']}: {r['answer']}" for r in rent]
-            else:
+            elif asks_rent:
+                lines.append("")
                 lines.append("Rent answers are not on file. Check the filings above.")
             emit(f"{name}.1-milestone-{m['date']}", "\n".join(lines),
                  {**meta, "milestone": m["date"]})
