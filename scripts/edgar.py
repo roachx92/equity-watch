@@ -31,9 +31,11 @@ Not financial advice — informational research tooling only.
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -60,11 +62,21 @@ def identity() -> str:
     return os.environ.get("EDGAR_IDENTITY") or _FALLBACK_UA
 
 
-def _get(url: str, timeout: int = 25):
+#: Pause before every request - keeps callers well below SEC's 10 requests/second.
+_PAUSE = 0.2
+
+
+def get_text(url: str, timeout: int = 25) -> str:
+    """Fetch a filing document as text, identified like every other request."""
+    return _get(url, timeout, parse=lambda r: r.read().decode("utf-8", "replace"))
+
+
+def _get(url: str, timeout: int = 25, parse=None):
+    time.sleep(_PAUSE)
     req = urllib.request.Request(url, headers={"User-Agent": identity()})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.load(resp)
+            return parse(resp) if parse else json.load(resp)
     except urllib.error.HTTPError as exc:
         if exc.code == 403:
             raise EdgarError(
@@ -74,7 +86,7 @@ def _get(url: str, timeout: int = 25):
         if exc.code == 404:
             raise EdgarError(f"SEC returned 404 for {url}") from exc
         raise EdgarError(f"SEC returned HTTP {exc.code} for {url}") from exc
-    except (urllib.error.URLError, TimeoutError) as exc:
+    except (OSError, http.client.HTTPException) as exc:
         raise EdgarError(f"network error reaching SEC - {exc}") from exc
     except json.JSONDecodeError as exc:
         raise EdgarError(f"malformed JSON from {url}") from exc

@@ -41,3 +41,6 @@ __pycache__/
 # Dispatcher gate-state (lives only in the Actions cache; never committed)
 .dispatch-state/
 .audit-state/
+
+# SEC filing watch state and work files (state lives in the Actions cache)
+.filing-watch/
