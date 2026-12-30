@@ -74,6 +74,9 @@ _PATCH_PENDING = re.compile(r"PATCH pending:\**\s*(.+?)\s*$")
 
 _TRIPWIRE_HEADER = "## Tripwires"
 _TRIPWIRE_MARKER = re.compile(r"\((\d+)\)")
+#: A trigger's own bullet — `- **(n)** ...`. Anchored at line start, so it is
+#: never a parenthesised number inside prose.
+_TRIPWIRE_BULLET = re.compile(r"^\s*[-*]\s+\*\*\((\d+)\)", re.MULTILINE)
 #: An `| # | Expires |` table row — trigger number, then an optional date (blank
 #: cell = tracked but undated). Not the prose: the trigger text stays verbatim
 #: from the report, so expiry lives in its own field rather than as an inline
@@ -377,6 +380,16 @@ def tripwire_expiries(news_text: str) -> dict[int, str]:
         n = int(m.group(1))
         if n == len(numbers) + 1:
             numbers.append(n)
+    # A retired trigger leaves a gap: its number is never reused (old log tags
+    # still point at it), so (1)(2)(3)(5)(6) is legitimate. The 1..k scan stops
+    # at the gap and would silently untrack every later trigger — exactly the
+    # "reads as coverage" failure. A line-anchored bullet is unambiguous, so
+    # its number counts even out of sequence.
+    for m in _TRIPWIRE_BULLET.finditer(text):
+        n = int(m.group(1))
+        if n not in numbers:
+            numbers.append(n)
+    numbers.sort()
 
     dates = {int(m.group(1)): (m.group(2) or "") for m in _EXPIRES_ROW.finditer(text)}
     return {n: dates.get(n, "") for n in numbers}
