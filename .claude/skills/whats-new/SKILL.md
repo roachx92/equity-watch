@@ -182,11 +182,9 @@ gh pr merge <PR_URL> --squash --delete-branch
   If the merge is blocked by a conflict — another run touched the same `news.md` — **re-read
   the file, merge both sets of entries, and preserve the other run's work**; never resolve
   by dropping entries (§F.1's never-overwrite discipline).
-- **This is the one workflow authorized to merge without asking**, because the ticker log is
-  append-only monitoring state and the same operation already runs unattended in CI. It does
-  **not** generalize: anything touching a ticker's Edge or Tripwires, a framework file, or a
-  dated report still follows `CLAUDE.md`'s standing rule that pushing and merging are
-  separate explicit asks.
+- **Merging without asking is the repo default** (`CLAUDE.md`, Git workflow), so this step needs no
+  confirmation. It never extends to changing a ticker's Edge or Tripwires, which still takes an
+  explicit human decision.
 
 ## Guardrails
 - Not financial advice — informational research tooling only. Never fabricate a figure or a
