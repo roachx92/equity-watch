@@ -23,6 +23,7 @@ KIND_LABELS = {
     "whats-new": "What's New",
     "earnings-digest": "Earnings Digest",
     "audit": "Staleness Audit",
+    "filing-watch": "Filing Watch",
 }
 
 
